@@ -765,13 +765,13 @@ async function mainLoop() {
         continue;
       }
 
-      // Check next PENDING item in Supabase (STRICT DESCENDING ORDER: 1100 -> 0001)
+      // Check next PENDING item in Supabase (ORDERED BY CREATED_AT ASC: VIRAL PRIORITY)
       const { data: items, error } = await supabase
         .from('reels_queue')
         .select('*')
         .eq('account_id', TARGET_ACCOUNT)
         .eq('status', 'PENDING')
-        .order('url', { ascending: false })
+        .order('created_at', { ascending: true })
         .limit(1);
 
       if (!error && items && items.length > 0) {
