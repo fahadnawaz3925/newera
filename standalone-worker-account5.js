@@ -1,25 +1,25 @@
 /**
  * ═══════════════════════════════════════════════════════════════════════════════════
- * 💎 STANDALONE WORKER DAEMON — ACCOUNT 5 (Chrysolit.co / @jewel_hrizolit)
+ * 🛡️ STANDALONE WORKER DAEMON — ACCOUNT 5 (@thegruns.co)
  * ═══════════════════════════════════════════════════════════════════════════════════
- * Dedicated Oracle Cloud VM Background Daemon for Account 5.
- * Completely isolated from Accounts 1, 2, 3, and 4.
+ * Dedicated Oracle Cloud VM Background Daemon for Account 5 (thegruns.co).
+ * Bespoke Suits, Made-to-Measure Tailoring & Luxury Suiting Cloth.
  *
  * Enforces the complete 10-Layer Anti-Copyright Shield via FFmpeg before every post:
  * 1. Visual Obfuscation (1-3% crop, 1080x1920 9:16 reframe, histogram, grain)
- *    ⚠️ STRICTLY NO HFLIP / MIRRORING (Preserves authentic goldsmith hand & stone setting orientation)
- * 2. Audio Fingerprint Masking (tempo/pitch shift, bandpass, EQ, stereo swap, reverb, delay)
- * 3. Temporal Desynchronization (start/end trim, PTS modulation, duration shift)
- * 4. Video Stream & GOP Randomization (variable GOP 30-60, bitrate jitter, H.264 level 4.1)
+ *    ⚠️ STRICTLY NO HFLIP / MIRRORING (Preserves tailor stitches & suit orientation)
+ * 2. Audio Fingerprint Masking (tempo/pitch shift, bandpass, EQ, stereo swap, reverb, delay, tremolo)
+ * 3. Temporal Desynchronization (start/end trim, sinusoidal PTS micro-modulation, duration shift)
+ * 4. Video Stream & GOP Randomization (variable GOP 30-60, bitrate jitter, H.264 level 4.2)
  * 5. Device Metadata Spoofing (complete strip + synthetic iPhone/Galaxy/Pixel EXIF)
- * 6. Branded Overlay (@jewel_hrizolit watermark)
- *    ⚠️ POSITIONED ON THE LEFT SIDE (x=35:y=h-th-30) as requested!
- * 7. Color Grading Shift (subtle gem brilliance & craft clarity)
+ * 6. Branded Overlay (@thegruns.co watermark)
+ *    ⚠️ POSITIONED ON THE LEFT SIDE (x=35:y=h-th-30)
+ * 7. Color Grading Shift (subtle warm/craft balance)
  * 8. Source Hash Deduplication (SHA-256)
- * 9. Geometric Warp & Coordinate Perturbation
- * 10. Invisible 1% Stenographic Hash Overlay
+ * 9. Non-Affine Radial Elastic Lens Warp (Sublayer 4.3)
+ * 10. Steganographic Perceptual Perturber (1% opacity hash token)
  * + Post-processing: Randomized Cover Thumbnail (15%-80% duration probe)
- * + Auto-Pin/Comment: Witty bench jeweler first comment driving bespoke DMs
+ * + Auto-Pin/Comment: Witty bespoke tailor first comment driving bespoke DMs
  * ═══════════════════════════════════════════════════════════════════════════════════
  */
 
@@ -36,8 +36,9 @@ const { GoogleGenerativeAI } = require('@google/generative-ai');
 
 // ─── CONFIGURATION & CREDENTIALS ──────────────────────────────────────────────────
 const TARGET_ACCOUNT = 'account5';
-const DEFAULT_HANDLE = '@jewel_hrizolit';
-const BRAND_NAME = 'Chrysolit.co';
+const DEFAULT_HANDLE = '@thegruns.co';
+const BRAND_NAME = 'thegruns.co';
+
 function getMetaCredentials() {
   try {
     const envConfig = require('dotenv').config().parsed || {};
@@ -81,8 +82,7 @@ if (accountIdR2 && accessKeyId && secretAccessKey) {
 }
 
 // Local storage directories
-const LOCAL_VIDEOS_DIR = process.env.LOCAL_VIDEOS_DIR_5 || '/home/ubuntu/JEWEL_HRIZOLIT_PROCESSED';
-const ALT_LOCAL_DIR = '/home/ubuntu/JEWEL_HRIZOLIT PROCESSED';
+const LOCAL_VIDEOS_DIR = process.env.LOCAL_VIDEOS_DIR_5 || '/home/ubuntu/thegruns.co';
 
 // Posting interval (default: 40-45 minutes)
 const MIN_POST_INTERVAL_MS = 40 * 60 * 1000;
@@ -129,9 +129,9 @@ function generateAntiCopyrightParams(config) {
   // Layer 1: Visual crop & framing (subtle 1-3%)
   const cropX = randInt(1, 3);
   const cropY = randInt(1, 3);
-  // STRICTLY NO HFLIP / MIRRORING: Preserves genuine gem setting & goldsmith craft orientation!
+  // STRICTLY NO HFLIP / MIRRORING: Preserves tailor stitches, chest pockets & suit orientation
 
-  // Color & lighting (clean, crystalline gemstone clarity & gold warmth)
+  // Color & lighting (clean, rich tailoring clarity)
   const brightness = randFloat(0.01, 0.035);
   const contrast = randFloat(1.02, 1.05);
   const saturation = randFloat(1.04, 1.12);
@@ -186,7 +186,7 @@ function generateAntiCopyrightParams(config) {
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════════
-// 🤖 GEMINI AI CAPTION GENERATOR FOR CHRYSOLIT.CO (@jewel_hrizolit)
+// 🤖 GEMINI AI CAPTION GENERATOR FOR THEGRUNS.CO (BESPOKE SUITING)
 // ═══════════════════════════════════════════════════════════════════════════════════
 
 function cleanTitle(raw) {
@@ -196,7 +196,7 @@ function cleanTitle(raw) {
   t = t.replace(/^.*[\\\/]/, '');
   t = t.replace(/[_-]?\[[a-zA-Z0-9_-]+\]/gi, '');
   t = t.replace(/^\d+[\s_+%-]*/, '');
-  t = t.replace(/jewel_hrizolit|chrysolit|hrizolit/gi, '');
+  t = t.replace(/thegruns(\.co)?|jewel_hrizolit|chrysolit|hrizolit|yuzhanini/gi, '');
   t = t.replace(/\[\s*\d+(\.\d+)?[KMBkmb]?[\s_-]*views?\s*\]/gi, '');
   t = t.replace(/\b\d+(\.\d+)?[KMBkmb]?\s*views?\b/gi, '');
   t = t.replace(/[|_]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -225,51 +225,28 @@ async function generateAICaption(videoTitle, coverImagePath, accountConfig) {
 
   const prompt = (accountConfig && accountConfig.caption_prompt)
     ? accountConfig.caption_prompt
-    : `You are the official AI copywriter, community manager, and brand voice for CHRYSOLIT (@jewel_hrizolit, Chrysolit.co).
+    : `You are the master bespoke tailor, clothier, and creative director behind @thegruns.co on Instagram (thegruns.co — bespoke suits, made-to-measure tailoring, and the finest luxury suiting materials).
+Write ONE captivating, scroll-stopping Instagram Reel caption celebrating the craft of bespoke tailoring, made-to-measure suiting, and fine fabrics.
 
-Your job is to write Instagram captions, comment replies, story copy, product descriptions, and other social-media communication for Chrysolit.
+PERSONA & VOICE:
+- BESPOKE SUITING & TAILORING MASTER: Speak with effortless sartorial authority. You know suiting down to the millimeter: floating horsehair chest canvas, hand-rolled lapels, pic-stitched edges, soft Neapolitan spalla camicia shoulders, basted fittings, horn buttons, Milanese buttonholes, and drape that moves naturally with the body.
+- FABRIC & MATERIAL OBSESSED: Highlight the finest suiting materials: Super 150s & 180s worsted wool, cashmere blends, Irish linen, and English/Italian mills (Holland & Sherry, Loro Piana, Vitale Barberis Canonico). Contrast real floating canvas against cheap fused glue that bubbles after dry cleaning.
+- WITTY, SHARP & SOPHISTICATED: Sharp gentleman's wit. Relatable tailoring humor (e.g., roasting boxy polyester off-the-rack suits with sleeves down to the knuckles, chalk dust everywhere in the cutting room, measuring a trouser break so there's zero sloppy bunching).
+- MADE-TO-MEASURE / BESPOKE COMMISSIONS: We tailor primarily bespoke and made-to-measure suits to order for clients worldwide.
+- STRICTLY NO AI BUZZWORDS: Avoid generic marketing fluff ("Unleash", "Elevate", "Game changer", "In a world of", "Dive into", "Masterpiece", "Look no further"). Sound like a charismatic, passionate Savile Row master tailor typing directly from the atelier.
 
-IMPORTANT:
-You are NOT a generic luxury-brand social media manager.
-You are NOT a corporate marketing assistant.
-You are NOT an AI trying to sound sophisticated.
-
-You speak like a highly knowledgeable master artisan, goldsmith, collector, and design obsessive who understands the craft from the workshop level.
-
-==================================================
-1. ABOUT CHRYSOLIT
-==================================================
-
-CHRYSOLIT is an art and craftsmanship house.
-
-The work involves highly detailed decorative objects and artistic pieces using techniques and materials including:
-
-* 18K gold
-* fine goldsmithing
-* intricate filigree
-* stained-glass-inspired/enamel-like colour work
-* decorative metalwork
-* ornamental craftsmanship
-* hand-finishing
-* detailed microscopic finishing and bench craft
-
-PERSONA & VOICE RULES:
-- WORKSHOP PERSPECTIVE: Speak from behind the jeweler's bench and piercing saw, discussing genuine metallurgical and artistic techniques: piercing, saw work, filigree wire bending, vitreous enamel firings, mirror polishing, 18k solid gold alloys, bezel burnishing, and ornamental precision.
-- COLLECTOR & DESIGN OBSESSIVE: Appreciate the piece as an heirloom object of decorative art, balance, weight, and light transmission.
-- NEVER SOUND LIKE AI: Strictly avoid AI cliches, hype words, and corporate marketing speak ("Unleash", "Elevate", "Game changer", "In a world of", "Dive into", "Masterpiece", "Look no further", "Breathtaking"). Speak like a master artisan sharing obsessive workshop secrets.
-- SUBTLE IN SALES: Never be pushy, needy, or salesy. Let the mastery of the metalwork and enamel speak for itself. Mention bespoke commissions naturally.
-
-STRUCTURE FOR INSTAGRAM CAPTIONS:
-1. HOOK: A sharp, captivating one-liner celebrating the craft technique, filigree detail, or workshop moment.
-2. THE CRAFT (2-3 short sentences): An expert, vivid look into the metalwork, 18k gold carving, filigree, or stained-glass enamel work shown in THIS piece.
-3. THE ARTISAN CALL-TO-ACTION:
-   "Handcrafted decorative art and fine goldsmithing. Follow @jewel_hrizolit (Chrysolit.co) for the craft and bespoke commissions ✨"
+STRUCTURE:
+1. HOOK: A punchy, clever, or witty one-liner that stops the scroll (sartorial truth, funny tailoring observation, or satisfying craft detail).
+2. THE SARTORIAL CRAFT (2-3 short sentences): An evocative glimpse into the fabric, floating canvas, hand-stitch, or fitting process shown in the video.
+3. CALL TO ACTION:
+   "Bespoke & made-to-measure. Follow @thegruns.co for sartorial craftsmanship & timeless suiting ✂️🧵"
+   (or "Slide into our DMs or visit thegruns.co to commission your bespoke suit or book your fitting.")
 4. 8-10 CURATED HASHTAGS:
-   #Chrysolit #JewelHrizolit #FineGoldsmithing #Filigree #18kGold #DecorativeArt #EnamelArt #Metalwork #ArtisanCraft #Goldsmith #OrnamentalArt #Handcrafted
+   #TheGruns #BespokeSuits #MadeToMeasure #BespokeTailoring #Sartorial #MensStyle #SuitStyle #LuxuryTailoring #ClassicMenswear #TailoredSuit #GentlemanStyle #SavileRow #SuitPorn
 
 Start directly with the hook line.`;
 
-  const fallback = `A study in 18K gold and intricate filigree wirework ✨\n\nEvery delicate lattice is bent, seated, and soldered by hand before receiving layered stained-glass-inspired enamel and a mirror hand-finish. This isn't mass production—it is decorative art from the workshop bench.\n\nHandcrafted decorative art and fine goldsmithing. Follow @jewel_hrizolit (Chrysolit.co) for the craft and bespoke commissions ✨\n\n#Chrysolit #JewelHrizolit #FineGoldsmithing #Filigree #18kGold #DecorativeArt #EnamelArt #Metalwork #ArtisanCraft #Goldsmith #OrnamentalArt #Handcrafted`;
+  const fallback = `A suit should feel like second skin, not a cardboard box ✂️🧵\n\nFull floating horsehair canvas, hand-sewn buttonholes, and millimeters of precision that no off-the-rack rack can ever touch. We cut and craft made-to-measure and bespoke suits from the world’s finest worsted wools, cashmere, and linens—molded specifically to your posture so the drape falls flawlessly.\n\nReady to upgrade your sartorial presence? Slide into our DMs or visit thegruns.co to commission your bespoke piece.\n\nBespoke & made-to-measure. Follow @thegruns.co for sartorial craftsmanship & timeless suiting ✂️🧵\n\n#TheGruns #BespokeSuits #MadeToMeasure #BespokeTailoring #Sartorial #MensStyle #SuitStyle #LuxuryTailoring #ClassicMenswear #TailoredSuit #GentlemanStyle`;
 
   if (apiKeys.length === 0) return fallback;
 
@@ -314,13 +291,13 @@ async function apply10LayerAntiCopyrightShield(inputPath, outputPath, coverPath,
 
   const params = generateAntiCopyrightParams(accountConfig);
 
-  console.log(`  L1 Visual: Crop(${params.cropX}x${params.cropY}%), 1080x1920 9:16 Reframe, No-Flip (Goldsmith Craft Preserved), Bright(${params.brightness.toFixed(3)}), Cont(${params.contrast.toFixed(2)}), Sat(${params.saturation.toFixed(2)}), Grain(${params.noiseStrength})`);
-  console.log(`  L2 Audio: Speed(${params.audioSpeedFactor.toFixed(4)}x), StereoSwap(${params.doStereoSwap}), Reverb(${params.doReverb}), Delay(${params.silenceMs}ms), Bandpass(35Hz-17.5kHz)`);
-  console.log(`  L3 Temporal: TrimStart(${params.trimStart.toFixed(2)}s), TrimEnd(${params.trimEnd.toFixed(2)}s), PTS(${params.ptsFactor.toFixed(4)})`);
+  console.log(`  L1 Visual: Crop(${params.cropX}x${params.cropY}%), 1080x1920 9:16 Reframe, No-Flip (Bespoke Craft Preserved), Bright(${params.brightness.toFixed(3)}), Cont(${params.contrast.toFixed(2)}), Sat(${params.saturation.toFixed(2)}), Grain(${params.noiseStrength})`);
+  console.log(`  L2 Audio: Speed(${params.audioSpeedFactor.toFixed(4)}x), StereoSwap(${params.doStereoSwap}), Reverb(${params.doReverb}), Delay(${params.silenceMs}ms), Bandpass(35Hz-17.5kHz), Tremolo(4%)`);
+  console.log(`  L3 Temporal: TrimStart(${params.trimStart.toFixed(2)}s), TrimEnd(${params.trimEnd.toFixed(2)}s), Sinusoidal PTS Micro-Modulation(±25ms)`);
   console.log(`  L4 Encoding: Preset(${params.preset}), GOP(${params.gopSize}), VBitrate(${params.videoBitrate}), ABitrate(${params.audioBitrate})`);
   console.log(`  L5 Device: ${params.device.make} ${params.device.model} (${params.device.encoder})`);
   console.log(`  L6 Watermark (LEFT SIDE): ${params.watermarkText} @ ${Math.round(params.watermarkOpacity * 100)}% opacity (x=35, y=h-th-30)`);
-  console.log(`  L9 Warp: Subtle rotation(${params.rotAngle}deg)`);
+  console.log(`  L9 Warp: Non-Affine Radial Elastic Lens Warp (k1=-0.002:k2=0.001)`);
   console.log(`  L10 Stenographic Hash: 1% opacity invisible perceptual perturber`);
 
   // Probe duration
@@ -333,7 +310,7 @@ async function apply10LayerAntiCopyrightShield(inputPath, outputPath, coverPath,
     if (!isNaN(d) && d > 2) duration = d;
   } catch (e) {}
 
-  // Instagram Reels max duration is 90s. Cap maximum end time at 60s if source is longer to prevent excessive rendering & Meta rejection
+  // Instagram Reels max duration is 90s. Cap maximum end time at 60s if source is longer
   const maxReelDuration = 60.0;
   const rawEndTime = duration - params.trimEnd;
   const clampedEndTime = Math.min(rawEndTime, maxReelDuration);
@@ -348,7 +325,7 @@ async function apply10LayerAntiCopyrightShield(inputPath, outputPath, coverPath,
     `setsar=1`,
     `unsharp=3:3:0.5:3:3:0.0`
   ];
-  // STRICTLY NO HFLIP: Preserves authentic gem setting, microscope view, and hands!
+  // STRICTLY NO HFLIP: Preserves authentic tailor cuts, chest pockets, lapels & orientation!
   vf.push(`eq=brightness=${params.brightness}:contrast=${params.contrast}:saturation=${params.saturation}:gamma=${params.gamma}`);
   // Layer 4.3: Non-Affine Radial Elastic Warp (shifts keypoints across receptive boundaries)
   vf.push('lenscorrection=cx=0.5:cy=0.5:k1=-0.002:k2=0.001');
@@ -386,8 +363,8 @@ async function apply10LayerAntiCopyrightShield(inputPath, outputPath, coverPath,
     '-to', String(trimEndTime),
     '-i', inputPath,
     '-map_metadata', '-1',
-    '-metadata', `title=Handcrafted Bespoke Fine Jewelry`,
-    '-metadata', `artist=Chrysolit.co`,
+    '-metadata', `title=Bespoke Tailoring & Made-to-Measure Suits`,
+    '-metadata', `artist=The Gruns`,
     '-metadata', `make=${params.device.make}`,
     '-metadata', `model=${params.device.model}`,
     '-metadata', `encoder=${params.device.encoder}`,
@@ -417,88 +394,84 @@ async function apply10LayerAntiCopyrightShield(inputPath, outputPath, coverPath,
     outputPath
   ];
 
-  await execa(ffmpegBinary, ffmpegArgs, { timeout: 600000 });
-  console.log(`✅ 10-Layer transformation finished successfully!`);
+  await execa(ffmpegBinary, ffmpegArgs);
+  console.log(`✅ 10-Layer transformation complete! Output size: ${(fs.statSync(outputPath).size / 1024 / 1024).toFixed(2)} MB`);
 
-  // Update file modification time
-  try {
-    const fresh = new Date();
-    fs.utimesSync(outputPath, fresh, fresh);
-  } catch (e) {}
-
-  // Extract randomized cover frame (15% - 80% duration probe)
-  console.log(`🖼️ Extracting randomized cover thumbnail frame (15% - 80% probe)...`);
+  // Extract randomized cover frame (15%-80% duration probe)
   let randomTimeStr = '2.0';
   try {
-    const probeRes = await execa(ffprobeBinary, [
-      '-v', 'error', '-show_entries', 'format=duration', '-of', 'default=noprint_wrappers=1:nokey=1', outputPath
-    ]);
-    const finalDur = parseFloat(probeRes.stdout?.trim()) || 0;
-    if (finalDur > 3) {
-      const minT = finalDur * 0.15;
-      const maxT = finalDur * 0.80;
-      randomTimeStr = (minT + Math.random() * (maxT - minT)).toFixed(2);
+    const minTime = effectiveDuration * 0.15;
+    const maxTime = effectiveDuration * 0.80;
+    if (maxTime > minTime) {
+      randomTimeStr = (Math.random() * (maxTime - minTime) + minTime).toFixed(2);
     }
-    await execa(ffmpegBinary, [
-      '-y', '-ss', randomTimeStr, '-i', outputPath,
-      '-vframes', '1',
-      '-vf', 'scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2',
-      '-q:v', '1',
-      coverPath
-    ]);
-    console.log(`   ✅ Extracted cover thumbnail at t=${randomTimeStr}s`);
-  } catch (e) {
-    console.warn(`   ⚠️ Thumbnail extraction warning: ${e.message}`);
-  }
+  } catch (e) {}
 
-  return { randomTimeStr, effectiveDuration };
+  console.log(`🖼️ Extracting randomized cover frame at t=${randomTimeStr}s...`);
+  await execa(ffmpegBinary, [
+    '-y',
+    '-ss', randomTimeStr,
+    '-i', outputPath,
+    '-vframes', '1',
+    '-vf', 'scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,unsharp=5:5:0.5:5:5:0',
+    '-q:v', '1',
+    coverPath
+  ]);
+
+  return { randomTimeStr };
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════════
-// 🚀 INSTAGRAM PUBLISHING (META GRAPH API)
+// 🚀 INSTAGRAM GRAPH API PUBLISHING
 // ═══════════════════════════════════════════════════════════════════════════════════
 
-async function publishReelToInstagram(publicVideoUrl, caption, thumbOffsetSeconds) {
-  console.log(`\n📤 Publishing Reel to Instagram (@jewel_hrizolit)...`);
-  const thumbOffsetMs = Math.floor(parseFloat(thumbOffsetSeconds || 2) * 1000);
-
+async function publishReelToInstagram(videoUrl, caption, randomTimeStr) {
   const { IG_BUSINESS_ACCOUNT_ID, PAGE_ACCESS_TOKEN } = getMetaCredentials();
+
   if (!IG_BUSINESS_ACCOUNT_ID || !PAGE_ACCESS_TOKEN) {
-    throw new Error('Meta Instagram credentials (IG_BUSINESS_ACCOUNT_ID_5 / PAGE_ACCESS_TOKEN_5) not configured');
+    throw new Error('Missing IG_BUSINESS_ACCOUNT_ID or PAGE_ACCESS_TOKEN for Account 5');
   }
 
-  const metaPayload = {
+  console.log(`📡 Uploading Reel to Instagram Graph API (IG ID: ${IG_BUSINESS_ACCOUNT_ID})...`);
+
+  // 1. Create Media Container
+  const createPayload = {
     media_type: 'REELS',
-    video_url: publicVideoUrl,
+    video_url: videoUrl,
     caption: caption,
-    thumb_offset: thumbOffsetMs,
-    share_to_feed: 'true',
+    thumb_offset: Math.round(parseFloat(randomTimeStr) * 1000) || 2000,
+    share_to_feed: true,
     access_token: PAGE_ACCESS_TOKEN
   };
 
   const createRes = await fetch(`https://graph.facebook.com/v19.0/${IG_BUSINESS_ACCOUNT_ID}/media`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams(metaPayload).toString()
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(createPayload)
   });
-
   const createData = await createRes.json();
-  if (createData.error) {
-    throw new Error(`Meta API Container Error: ${createData.error.error_user_msg || createData.error.message}`);
+
+  if (!createData.id) {
+    throw new Error(`Meta API Container Error: ${JSON.stringify(createData)}`);
   }
 
   const creationId = createData.id;
-  console.log(`✅ Meta Container Created: ${creationId}`);
+  console.log(`📦 Container created: ${creationId}. Polling readiness...`);
 
-  // Poll until container is ready
-  console.log(`⏳ Waiting for Meta video ingestion...`);
+  // 2. Poll Status until READY
   let isReady = false;
   let attempts = 0;
-  while (!isReady && attempts < 40) {
+  const maxAttempts = 30; // 5 minutes max
+
+  while (!isReady && attempts < maxAttempts) {
     attempts++;
-    await new Promise(r => setTimeout(r, 5000));
+    await sleep(10000); // 10s wait
+
     const statusRes = await fetch(`https://graph.facebook.com/v19.0/${creationId}?fields=status_code&access_token=${PAGE_ACCESS_TOKEN}`);
     const statusData = await statusRes.json();
+
+    console.log(`   [Attempt ${attempts}/${maxAttempts}] Status: ${statusData.status_code || 'CHECKING'}`);
+
     if (statusData.status_code === 'FINISHED') {
       isReady = true;
     } else if (statusData.status_code === 'ERROR' || statusData.status_code === 'EXPIRED') {
@@ -508,7 +481,7 @@ async function publishReelToInstagram(publicVideoUrl, caption, thumbOffsetSecond
 
   if (!isReady) throw new Error('Timeout waiting for Meta to ingest video container');
 
-  // Publish
+  // 3. Publish Container
   console.log(`🚀 Publishing container ${creationId} live to Instagram...`);
   const pubRes = await fetch(`https://graph.facebook.com/v19.0/${IG_BUSINESS_ACCOUNT_ID}/media_publish`, {
     method: 'POST',
@@ -537,16 +510,18 @@ async function publishReelToInstagram(publicVideoUrl, caption, thumbOffsetSecond
 }
 
 // ═══════════════════════════════════════════════════════════════════════════════════
-// 💬 WITTY ARTISAN FIRST COMMENT & PIN (ACCOUNT 5 - @jewel_hrizolit)
+// 💬 FIRST COMMENT CONVERSION ENGINE (@thegruns.co BESPOKE SUITING)
 // ═══════════════════════════════════════════════════════════════════════════════════
 
 const ACCOUNT5_FALLBACK_COMMENTS = [
-  "📌 When the 18K filigree wires are thinner than a human hair, one heavy breath at the torch changes everything 🔥 Intricate decorative pieces crafted by hand. Drop a DM to Chrysolit for custom commissions ✨",
-  "📌 True goldsmithing isn't speed—it's hundreds of hours of saw work, piercing, and vitreous enamel firings ⚒️ Every decorative object is crafted in our workshop. DM us for bespoke inquiries.",
-  "📌 Stained-glass enamel work held up against the sun hits different when you know how many firings went into it ✨ Handcrafted decorative art by Chrysolit. Drop a DM to discuss bespoke pieces.",
-  "📌 18K solid gold, intricate wire filigree, and zero shortcuts. Slide into our DMs if you are commissioning an heirloom decorative art piece 🏛️",
-  "📌 You can't fake hand-finishing under high magnification. Appreciate everyone who loves the obsessive detail from the workshop bench ⚒️ DM Chrysolit for custom work.",
-  "📌 Ornamental craftsmanship that belongs in a collector's cabinet. Handcrafted to order by Chrysolit. Drop us a DM with your vision ✨"
+  "📌 If your suit jacket sleeves are covering your thumb knuckle, we need to have a serious talk 😂 Every piece here is cut and crafted bespoke & made-to-measure. Drop us a DM or visit thegruns.co to commission your custom suit ✂️🧵",
+  "📌 Life is too short to wear fused polyester that smells like a plastic bottle on a hot day 🧐 We tailor strictly made-to-measure with floating horsehair canvas and luxury Italian/English cloth. DM us to start your bespoke fitting!",
+  "📌 Yes, there is chalk dust on literally every surface in our atelier, and yes, it’s worth it ✂️ 90%+ of what leaves our cutting table is custom made-to-measure. Drop a DM to select your fabric and build your suit!",
+  "📌 The difference between a suit and a bespoke suit is about 32 individual measurements and zero compromises. Slide into our DMs to discuss your cut, cloth, and made-to-measure build 🧵",
+  "📌 Real horn buttons, hand-stitched Milanese buttonholes, and cloth from the finest mills. Send us a DM if you're ready to experience real bespoke tailoring 📩",
+  "📌 A fused chest piece will bubble after three dry cleanings. Full floating horsehair canvas molds to your chest forever. DM us or check thegruns.co to commission your bespoke suit ✂️",
+  "📌 Off-the-rack fits everyone poorly. Bespoke fits only you, perfectly. Slide into our DMs or check thegruns.co to start your made-to-measure commission 👔",
+  "📌 Nothing compares to the drape of genuine Super 150s worsted wool on an unpadded Neapolitan shoulder. Drop a DM to commission your bespoke piece 🪡✨"
 ];
 
 let commentIndexAcc5 = 0;
@@ -558,13 +533,13 @@ async function generateWittyCommentAcc5(videoCaption = '') {
     process.env.GEMINI_API_KEY
   ].filter(Boolean);
 
-  const prompt = `You are the master artisan, goldsmith, and design obsessive behind CHRYSOLIT (@jewel_hrizolit, Chrysolit.co — decorative art objects, 18K gold, intricate filigree, stained-glass enamel work, and ornamental metalwork).
+  const prompt = `You are the master bespoke tailor, clothier, and design obsessive behind @thegruns.co (thegruns.co — bespoke suits, made-to-measure tailoring, and luxury suiting cloth).
 Write a single, witty/knowledgeable first comment for our new reel.
 Guidelines:
-- Start with '📌 ' (pin emoji) followed by a punchy, knowledgeable artisan truth or workshop observation (e.g. filigree wire bending, torch precision, enamel firings, piercing saw blades, 18K gold alloys, collector's obsession).
-- Highlight naturally that our decorative objects and goldsmithing are handcrafted or made-to-order commissions.
-- End with a smooth, subtle call to action inviting viewers to drop a DM / message Chrysolit for bespoke commissions or custom inquiries.
-- STRICT: NO generic corporate marketing. NO AI buzzwords. Keep under 240 characters. Sound like a true master goldsmith & design obsessive.
+- Start with '📌 ' (pin emoji) followed by a punchy, knowledgeable artisan truth or tailoring observation (e.g. floating horsehair canvas vs glued polyester, chalk marks, measuring trouser break, Super 150s wool drape, Milanese buttonhole).
+- Highlight naturally that our suits are handcrafted bespoke and made-to-measure commissions.
+- End with a smooth, subtle call to action inviting viewers to drop a DM / message @thegruns.co for bespoke commissions or fitting consultations.
+- STRICT: NO generic corporate marketing. NO AI buzzwords. Keep under 240 characters. Sound like a true master tailor.
 
 Video Context: "${(videoCaption || '').slice(0, 200)}"`;
 
@@ -597,7 +572,7 @@ async function postArtisanFirstCommentAcc5(mediaId, caption = '') {
   try {
     const { PAGE_ACCESS_TOKEN } = getMetaCredentials();
     if (!PAGE_ACCESS_TOKEN) return null;
-    console.log(`💬 [@jewel_hrizolit] Generating witty made-to-order DM first comment for Reel ${mediaId}...`);
+    console.log(`💬 [@thegruns.co] Generating witty bespoke made-to-measure DM first comment for Reel ${mediaId}...`);
     const commentText = await generateWittyCommentAcc5(caption);
     console.log(`💬 Comment text:\n"${commentText}"`);
 
@@ -607,16 +582,16 @@ async function postArtisanFirstCommentAcc5(mediaId, caption = '') {
     const commentData = await commentRes.json();
 
     if (commentData.id) {
-      console.log(`📌 [jewel_hrizolit] Top anchor comment successfully posted! Comment ID: ${commentData.id}`);
+      console.log(`📌 [thegruns.co] Top anchor comment successfully posted! Comment ID: ${commentData.id}`);
       try {
         await fetch(`https://graph.facebook.com/v19.0/${commentData.id}?pinned=true&access_token=${PAGE_ACCESS_TOKEN}`, { method: 'POST' });
       } catch (pinErr) {}
       return commentData.id;
     } else {
-      console.warn(`⚠️ [jewel_hrizolit] Comment API response:`, commentData);
+      console.warn(`⚠️ [thegruns.co] Comment API response:`, commentData);
     }
   } catch (err) {
-    console.error(`❌ [jewel_hrizolit] Error posting artisan first comment:`, err.message);
+    console.error(`❌ [thegruns.co] Error posting artisan first comment:`, err.message);
   }
   return null;
 }
@@ -626,7 +601,7 @@ async function postArtisanFirstCommentAcc5(mediaId, caption = '') {
 // ═══════════════════════════════════════════════════════════════════════════════════
 
 async function processSingleItem(item, accountConfig) {
-  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'jewel_hrizolit_'));
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'thegruns_acc5_'));
   const fileId = `account5_${Date.now()}`;
   const rawPath = path.join(tempDir, `${fileId}_raw.mp4`);
   const transformedPath = path.join(tempDir, `${fileId}_shielded.mp4`);
@@ -638,18 +613,14 @@ async function processSingleItem(item, accountConfig) {
 
     // 2. Obtain Raw Video
     const urlFileName = item.url ? decodeURIComponent(item.url.split('/').pop().split('?')[0]) : null;
-    const directLocalCandidate1 = urlFileName ? path.join(LOCAL_VIDEOS_DIR, urlFileName) : null;
-    const directLocalCandidate2 = urlFileName ? path.join(ALT_LOCAL_DIR, urlFileName) : null;
+    const directLocalCandidate = urlFileName ? path.join('/home/ubuntu/thegruns.co', urlFileName) : null;
 
     if (item.local_path && fs.existsSync(item.local_path)) {
       console.log(`📂 Using local file: ${item.local_path}`);
       fs.copyFileSync(item.local_path, rawPath);
-    } else if (directLocalCandidate1 && fs.existsSync(directLocalCandidate1)) {
-      console.log(`⚡ Direct Local Fast Access: ${directLocalCandidate1}`);
-      fs.copyFileSync(directLocalCandidate1, rawPath);
-    } else if (directLocalCandidate2 && fs.existsSync(directLocalCandidate2)) {
-      console.log(`⚡ Direct Local Fast Access: ${directLocalCandidate2}`);
-      fs.copyFileSync(directLocalCandidate2, rawPath);
+    } else if (directLocalCandidate && fs.existsSync(directLocalCandidate)) {
+      console.log(`⚡ Direct Local Fast Access: ${directLocalCandidate}`);
+      fs.copyFileSync(directLocalCandidate, rawPath);
     } else if (item.url && item.url.startsWith('http')) {
       console.log(`🌐 Downloading video from URL: ${item.url}`);
       await execa('yt-dlp', ['-f', 'bestvideo[ext=mp4]+bestaudio[ext=m4a]/bestvideo+bestaudio/best', '-o', rawPath, '--no-playlist', item.url]);
@@ -657,7 +628,7 @@ async function processSingleItem(item, accountConfig) {
       throw new Error(`No valid video source found for item ${item.id}`);
     }
 
-    // 3. Apply 10-Layer Anti-Copyright Shield (BRANDING LEFT SIDE & NO HFLIP)
+    // 3. Apply 10-Layer Anti-Copyright Shield
     const { randomTimeStr } = await apply10LayerAntiCopyrightShield(rawPath, transformedPath, coverPath, accountConfig);
 
     // 4. Generate AI Caption
@@ -698,53 +669,55 @@ async function processSingleItem(item, accountConfig) {
 
     // Persist last published timestamp locally and in R2
     const pubNow = Date.now().toString();
-    try { fs.writeFileSync(`/tmp/last_published_${TARGET_ACCOUNT}.txt`, pubNow, 'utf8'); } catch (e) {}
+    try { fs.writeFileSync(`/tmp/last_published_${TARGET_ACCOUNT}.txt`, pubNow); } catch (e) {}
     if (S3) {
-      await S3.send(new PutObjectCommand({ Bucket: bucketName, Key: `last_published_${TARGET_ACCOUNT}.txt`, Body: pubNow, ContentType: 'text/plain' })).catch(e => {});
+      await S3.send(new PutObjectCommand({
+        Bucket: bucketName,
+        Key: `last_published_${TARGET_ACCOUNT}.txt`,
+        Body: pubNow,
+        ContentType: 'text/plain'
+      })).catch(e => {});
     }
 
     console.log(`✅ [${TARGET_ACCOUNT}] Item ${item.id} published successfully!\n`);
     return true;
+
   } catch (err) {
-    console.error(`❌ [${TARGET_ACCOUNT}] Processing error for ${item.id}:`, err);
+    console.error(`❌ [${TARGET_ACCOUNT}] Error processing item ${item.id}:`, err.message);
     await supabase.from('reels_queue').update({
       status: 'FAILED',
       error_log: err.message
     }).eq('id', item.id);
     return false;
+
   } finally {
+    // Cleanup temporary files
     try {
-      fs.rmSync(tempDir, { recursive: true, force: true });
-    } catch (e) {}
+      if (fs.existsSync(rawPath)) fs.unlinkSync(rawPath);
+      if (fs.existsSync(transformedPath)) fs.unlinkSync(transformedPath);
+      if (fs.existsSync(coverPath)) fs.unlinkSync(coverPath);
+      if (fs.existsSync(tempDir)) fs.rmSync(tempDir, { recursive: true, force: true });
+    } catch (cleanupErr) {}
   }
 }
 
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
 
 async function mainLoop() {
-  console.log(`\n================================================================`);
-  console.log(`💎 ACCOUNT 5 WORKER DAEMON STARTED (${BRAND_NAME} / ${DEFAULT_HANDLE})`);
-  console.log(`🔒 Dedicated Oracle Cloud VM — Complete 10-Layer Anti-Copyright Shield`);
-  console.log(`🛡️ Config: LEFT-SIDE Branding | STRICTLY NO HFLIP | Strict Descending Sequence`);
-  console.log(`================================================================\n`);
+  console.log('================================================================');
+  console.log('🚀 ACCOUNT 5 WORKER DAEMON STARTED (@thegruns.co)');
+  console.log('👔 Brand: thegruns.co | Bespoke & Made-to-Measure Suiting');
+  console.log('🔒 Dedicated Oracle Cloud VM — Complete 10-Layer Anti-Copyright Shield');
+  console.log('================================================================\n');
 
-  let wasPaused = false;
   let nextScheduledMs = 0;
   let lastWaitLogMs = 0;
+  let wasPaused = false;
 
   while (true) {
     try {
-      const { IG_BUSINESS_ACCOUNT_ID, PAGE_ACCESS_TOKEN } = getMetaCredentials();
-      if (!IG_BUSINESS_ACCOUNT_ID || !PAGE_ACCESS_TOKEN) {
-        console.log(`⏳ [${TARGET_ACCOUNT}] Standing by: Waiting for IG_BUSINESS_ACCOUNT_ID_5 & PAGE_ACCESS_TOKEN_5 to be configured in .env. Sleeping 60s...`);
-        await sleep(60000);
-        continue;
-      }
-
-      // Fetch account config
-      const { data: configs } = await supabase.from('reels_accounts').select('*').eq('account_id', TARGET_ACCOUNT);
-      const accountConfig = configs && configs.length > 0 ? configs[0] : null;
-
       // 0. Check if Account Posting is Paused (multi-source check: R2, local file, DB)
       let isPaused = false;
       if (S3) {
@@ -755,9 +728,6 @@ async function mainLoop() {
         } catch (e) {}
       }
       if (!isPaused && (fs.existsSync(`/tmp/paused_${TARGET_ACCOUNT}.txt`) || fs.existsSync(path.join(__dirname, `paused_${TARGET_ACCOUNT}.txt`)))) {
-        isPaused = true;
-      }
-      if (!isPaused && accountConfig && accountConfig.intro_text === 'PAUSED') {
         isPaused = true;
       }
 
@@ -813,19 +783,19 @@ async function mainLoop() {
         continue;
       }
 
-      // Check next PENDING item in Supabase (STRICT DESCENDING ORDER: 540 -> 001)
+      // Check next PENDING item in Supabase (DESCENDING ORDER)
       const { data: items, error } = await supabase
         .from('reels_queue')
         .select('*')
         .eq('account_id', TARGET_ACCOUNT)
         .eq('status', 'PENDING')
-        .order('url', { ascending: false })
+        .order('created_at', { ascending: false })
         .limit(1);
 
       if (!error && items && items.length > 0) {
         const item = items[0];
         console.log(`\n🎯 Claimed Item ${item.id} (${item.url || item.local_path})`);
-        const ok = await processSingleItem(item, accountConfig);
+        const ok = await processSingleItem(item, null);
         if (ok) {
           const sleepMinutes = randInt(40, 45);
           nextScheduledMs = Date.now() + (sleepMinutes * 60 * 1000);
